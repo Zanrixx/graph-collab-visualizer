@@ -1,0 +1,11 @@
+{
+  "name": "graph-visualizer",
+  "version": "1.0.0",
+  "description": "локальный редактор взвешенных графов",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

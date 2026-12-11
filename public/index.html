@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редактор графов</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel left">
+      <h3>Инструменты</h3>
+      <button class="tool active" data-tool="select">Выбор / Перенос</button>
+      <button class="tool" data-tool="node">Добавить вершину</button>
+      <button class="tool" data-tool="edge">Добавить ребро</button>
+      <button class="tool" data-tool="delete">Удалить</button>
+
+      <label class="check">
+        <input id="directed" type="checkbox" />
+        Ориентированный
+      </label>
+
+      <button id="clear-btn" class="danger">Очистить</button>
+    </aside>
+
+    <main class="canvas-box">
+      <div class="participants-box">
+        <strong id="participants-title">Участники (0)</strong>
+        <ul id="participants-list"></ul>
+      </div>
+      <canvas id="canvas"></canvas>
+    </main>
+
+    <aside class="panel right">
+      <h3>Алгоритм</h3>
+      <select id="algo">
+        <option value="bfs">Поиск в ширину</option>
+        <option value="dfs">Поиск в глубину</option>
+        <option value="dijkstra">Алгоритм Дейкстры</option>
+      </select>
+
+      <div class="row">
+        <div class="col">
+          <label for="start-sel">Старт</label>
+          <select id="start-sel"></select>
+        </div>
+        <div class="col">
+          <label for="end-sel">Финиш</label>
+          <select id="end-sel"></select>
+        </div>
+      </div>
+
+      <div id="warn" class="warn hidden"></div>
+
+      <h3>Управление</h3>
+      <div class="row">
+        <button id="prev-btn">◀</button>
+        <button id="play-btn" class="primary">Запуск</button>
+        <button id="next-btn">▶</button>
+        <button id="reset-btn" class="danger">Сброс</button>
+      </div>
+
+      <div id="step-count" class="step-count">Шаг 0 / 0</div>
+      <div id="step-text" class="box">Нажмите «Запуск» для старта.</div>
+
+      <h3>Состояние</h3>
+      <pre id="algo-info" class="box info"></pre>
+    </aside>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
